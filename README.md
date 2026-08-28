@@ -7,14 +7,29 @@ Static site (HTML/CSS/JS, no build step). Designed to be hosted for free on **Cl
 ## Structure
 
 ```
-index.html          Home — hero, services, stack, about preview, CTA
+index.html          Home — hero, services, work, currently, blog teaser, CTA
 about.html          About me + timeline
 work-with-me.html   Consulting packages, process, contact form
+blog.html           Blog index (list of posts)
+posts/              Individual blog posts (one HTML file each)
+  _template.html    Copy this to start a new post
 style.css           All styling (dark terminal/map theme)
-script.js           Nav, scroll reveals, mailto contact form
+script.js           Nav, scroll reveals, mailto form, routing background
 assets/favicon.svg  Route-path favicon
+assets/abhishek.jpg Portrait
 _headers            Cloudflare Pages caching + security headers
 ```
+
+## Adding a blog post
+
+1. Copy `posts/_template.html` to `posts/your-slug.html`.
+2. Edit the `<title>`, `<meta description>`, the `post-meta` date/read-time, the `<h1>`,
+   and write your content inside `.post-body` (use `<h2>`, `<p>`, `<ul>`, `<pre>`, `<blockquote>`).
+3. Add a card for it at the top of the list in `blog.html` (newest first) — copy an existing
+   `<a class="post-card">` block and update the link, title, date and tags.
+4. (Optional) Feature it on the home page by editing the "From the blog" section in `index.html`.
+
+No build step — just commit the new file and the edited `blog.html`.
 
 ## Deploy on Cloudflare Pages (free)
 

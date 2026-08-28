@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Killing the Google Maps bill: a migration playbook — Abhishek Kushwaha</title>
+  <meta name="description" content="Moving off paid routing APIs to self-hosted Valhalla/OSRM without breaking production — parity tests, a cost model, and a safe cutover." />
+  <meta name="theme-color" content="#05070a" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="../work-with-me.html" class="nav-cta">Work with me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="section">
+      <article class="post-article">
+        <a class="post-back" href="../blog.html">&#8592; All posts</a>
+        <div class="post-head">
+          <div class="post-meta"><span>Jul 28, 2026</span><span class="dotsep">·</span><span>7 min read</span><span class="dotsep">·</span><span>migration</span></div>
+          <h1>Killing the Google Maps bill: a migration playbook</h1>
+        </div>
+
+        <div class="post-body">
+          <p>
+            Paid routing APIs are wonderful — until your volume grows and the invoice becomes a line
+            item leadership asks about. Self-hosting Valhalla or OSRM can turn that variable,
+            per-request bill into fixed, predictable infrastructure. But "rip out Google and drop in
+            OSRM" is how you take down production. Here's the measured path I actually use.
+          </p>
+
+          <h2>Step 0: Know what you're paying for</h2>
+          <p>
+            Before touching code, break the bill down by endpoint — directions, matrix, geocoding,
+            snapping. Self-hosted routing replaces the <em>routing</em> parts cleanly; geocoding is a
+            separate decision. Knowing the split tells you how much you'll actually save and what you
+            still need to source elsewhere.
+          </p>
+
+          <h2>Step 1: Stand it up in the shadow</h2>
+          <p>
+            Deploy Valhalla/OSRM on your OSM extract in your own cloud, and put a thin adapter in front
+            that speaks your existing API's shape. Nothing in production changes yet — you're building
+            the replacement quietly alongside the real thing.
+          </p>
+
+          <h2>Step 2: Parity-test against real traffic</h2>
+          <p>
+            This is the step teams skip and regret. Mirror a sample of real requests to the new engine
+            and diff the results — distance, duration, geometry. You're not looking for identical
+            numbers (the road data and costing differ); you're looking for <strong>explainable</strong>
+            differences and no nasty surprises.
+          </p>
+          <blockquote>
+            Trust is earned in the diff. Ship the migration when the deltas are boring, not when the
+            code compiles.
+          </blockquote>
+
+          <h2>Step 3: Model the real cost</h2>
+          <ul>
+            <li><strong>Before:</strong> per-request API spend at current + projected volume.</li>
+            <li><strong>After:</strong> compute, storage, and the data-refresh pipeline — plus the
+                one-time migration effort.</li>
+          </ul>
+          <p>
+            For most teams at scale the crossover is dramatic, and it <em>improves</em> as you grow,
+            because self-hosted cost is driven by infrastructure, not by call count.
+          </p>
+
+          <h2>Step 4: Cut over gradually</h2>
+          <p>
+            Route a small percentage of traffic to the new engine behind a flag. Watch latency, error
+            rates and business metrics. Ramp 1% → 10% → 50% → 100%, keeping the old provider as an
+            instant rollback until you're confident. No big-bang, no 3am surprises.
+          </p>
+
+          <h2>Step 5: Own the pipeline</h2>
+          <p>
+            The engine isn't "done" once it's live — OSM data ages. Automate PBF extracts, tile/graph
+            rebuilds and zero-downtime swaps so your map stays fresh without anyone babysitting it.
+            That pipeline is what turns a migration into a system you own.
+          </p>
+
+          <p>
+            That's the whole playbook: shadow, parity, cost, gradual cutover, own the pipeline. Want it
+            run end-to-end for your stack? <a href="../work-with-me.html">Let's talk.</a>
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-col">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+      </a>
+      <p class="footer-tag">Self-hosted routing, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../work-with-me.html">Work with me</a>
+      <a href="mailto:8.7.1993abhishek@gmail.com">Email</a>
+      <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Abhishek Kushwaha · Built &amp; hosted on the edge.</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

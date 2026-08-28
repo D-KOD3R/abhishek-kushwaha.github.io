@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Abhishek Kushwaha | Notes on routing, Valhalla & OSRM</title>
+  <meta name="description" content="Field notes on self-hosted routing engines, Valhalla, OSRM, distance matrices, GPS telematics and productionizing logistics software." />
+  <meta name="theme-color" content="#05070a" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="work-with-me.html" class="nav-cta">Work with me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow reveal"><span class="blink">$</span> ls ~/blog</p>
+      <h1 class="reveal" style="--d:.05s">Notes from the<br /><span class="hl">routing graph</span>.</h1>
+      <p class="lede reveal" style="--d:.1s">
+        Field notes on self-hosted routing, Valhalla &amp; OSRM, distance matrices, GPS telematics
+        and the unglamorous craft of productionizing logistics software. Written between deploys.
+      </p>
+    </section>
+
+    <section class="section">
+      <!-- ============================================================
+           POSTS — to add a new post:
+           1. Copy posts/_template.html to posts/your-slug.html and write it.
+           2. Add a new <a class="post-card"> block below (newest first).
+           ============================================================ -->
+      <div class="posts">
+        <a class="post-card reveal" href="posts/self-hosting-valhalla-vs-osrm.html">
+          <div class="post-meta"><span>Aug 24, 2026</span><span class="dotsep">·</span><span>8 min read</span></div>
+          <h3>Valhalla vs OSRM: which self-hosted engine should you run?</h3>
+          <p>Both are excellent and free. But they make very different trade-offs. Here's how I pick
+             between them for real production workloads.</p>
+          <div class="post-tags"><span>Valhalla</span><span>OSRM</span><span>architecture</span></div>
+        </a>
+
+        <a class="post-card reveal" style="--d:.07s" href="posts/scaling-distance-matrix.html">
+          <div class="post-meta"><span>Aug 10, 2026</span><span class="dotsep">·</span><span>6 min read</span></div>
+          <h3>Scaling the distance matrix without melting your cluster</h3>
+          <p>The N×N matrix is where routing systems quietly fall over. A few patterns that keep it
+             sub-second under real dispatch load.</p>
+          <div class="post-tags"><span>OSRM</span><span>matrix</span><span>Kubernetes</span></div>
+        </a>
+
+        <a class="post-card reveal" style="--d:.14s" href="posts/kill-the-google-maps-bill.html">
+          <div class="post-meta"><span>Jul 28, 2026</span><span class="dotsep">·</span><span>7 min read</span></div>
+          <h3>Killing the Google Maps bill: a migration playbook</h3>
+          <p>Moving off paid routing APIs isn't a rip-and-replace. Here's the measured path I use —
+             parity tests, cost model, and a cutover with no surprises.</p>
+          <div class="post-tags"><span>migration</span><span>cost</span><span>self-hosting</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section cta reveal">
+      <div class="cta-inner">
+        <p class="kicker center">// let's build</p>
+        <h2>Want this applied to <span class="hl">your stack</span>?</h2>
+        <p class="sub center">I consult on self-hosted Valhalla &amp; OSRM. Book a free discovery call.</p>
+        <div class="hero-actions center">
+          <a href="work-with-me.html" class="btn btn-primary"><span class="btn-glyph">&#9873;</span> Work with me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-col">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+      </a>
+      <p class="footer-tag">Self-hosted routing, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="work-with-me.html">Work with me</a>
+      <a href="mailto:8.7.1993abhishek@gmail.com">Email</a>
+      <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Abhishek Kushwaha · Built &amp; hosted on the edge.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

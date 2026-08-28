@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scaling the distance matrix without melting your cluster — Abhishek Kushwaha</title>
+  <meta name="description" content="The N×N distance/time matrix is where routing systems quietly fall over. Patterns that keep it sub-second under real dispatch load." />
+  <meta name="theme-color" content="#05070a" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="../work-with-me.html" class="nav-cta">Work with me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="section">
+      <article class="post-article">
+        <a class="post-back" href="../blog.html">&#8592; All posts</a>
+        <div class="post-head">
+          <div class="post-meta"><span>Aug 10, 2026</span><span class="dotsep">·</span><span>6 min read</span><span class="dotsep">·</span><span>OSRM · Kubernetes</span></div>
+          <h1>Scaling the distance matrix without melting your cluster</h1>
+        </div>
+
+        <div class="post-body">
+          <p>
+            Almost every routing system I've worked on has the same hidden failure point: the
+            <strong>distance/time matrix</strong>. A single route request is cheap. But a VRP solver
+            asks for the travel time between <em>every</em> pair of stops — an N×N problem that grows
+            quadratically. 200 stops is 40,000 cells. It's where the pretty demo meets real dispatch
+            and quietly falls over.
+          </p>
+
+          <h2>1. Use the engine's native table service</h2>
+          <p>
+            Don't compute a matrix by firing N² individual route requests. OSRM's <code>/table</code>
+            endpoint computes the whole grid in a single, highly optimized call. This one change is
+            usually the difference between seconds and milliseconds.
+          </p>
+          <pre>GET /table/v1/driving/{coordinates}?sources=all&amp;destinations=all&amp;annotations=duration,distance</pre>
+
+          <h2>2. Cap and tile large matrices</h2>
+          <p>
+            Beyond a few hundred points, split the problem: compute sub-matrices in parallel and
+            stitch them together. It bounds the worst-case latency of any single call and lets you
+            spread the work across replicas instead of hammering one.
+          </p>
+
+          <h2>3. Cache the boring parts</h2>
+          <p>
+            In logistics, a huge fraction of origin/destination pairs repeat day over day — the same
+            depots, the same delivery clusters. A cache keyed on snapped coordinates (rounded to the
+            road network) turns repeat lookups into instant hits and takes real load off the engine.
+          </p>
+
+          <h2>4. Autoscale on the right signal</h2>
+          <p>
+            Matrix workloads are spiky — quiet, then a dispatch run lights everything up. CPU alone
+            is a laggy signal. I scale on request concurrency / queue depth with Kubernetes HPA, keep
+            a warm baseline of replicas, and set sane <code>requests</code>/<code>limits</code> so the
+            scheduler can actually pack pods.
+          </p>
+
+          <h2>5. Load test like it's Black Friday</h2>
+          <blockquote>
+            If you haven't load-tested your matrix at 3× peak, you don't know your ceiling — you know
+            your last good day.
+          </blockquote>
+          <p>
+            Replay real dispatch traffic, watch p99 (not the average), and find the knee in the curve
+            before your customers do.
+          </p>
+
+          <p>
+            Put those five together and a self-hosted matrix stays sub-second under load that would
+            bankrupt you on a metered API. Want help getting there? <a href="../work-with-me.html">Let's
+            talk.</a>
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-col">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+      </a>
+      <p class="footer-tag">Self-hosted routing, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../work-with-me.html">Work with me</a>
+      <a href="mailto:8.7.1993abhishek@gmail.com">Email</a>
+      <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Abhishek Kushwaha · Built &amp; hosted on the edge.</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
