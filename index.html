@@ -87,7 +87,7 @@
 <span class="c-pin">o   o   o</span>    <span class="c-key">Role</span>:    Principal Engineer @ FarEye
 <span class="c-pin"> \   |  /</span>    <span class="c-key">Domain</span>:  Routing · Optimization · Geo
 <span class="c-pin">  o--o--o</span>    <span class="c-key">Engines</span>: Valhalla, OSRM, GraphHopper
-<span class="c-pin">     |</span>       <span class="c-key">Stack</span>:   C++, Python, Go, Docker, K8s
+<span class="c-pin">     |</span>       <span class="c-key">Stack</span>:   Ruby on Rails, Python, Go, C++, K8s
 <span class="c-pin">     x</span>       <span class="c-key">Data</span>:    OpenStreetMap · PBF · GTFS
               <span class="c-key">Scale</span>:   last-mile telematics @ fleet scale
               <span class="c-key">Uptime</span>:  shipping software since 2015
@@ -106,7 +106,7 @@
           <span>Kubernetes</span><span class="s">·</span><span>PostGIS</span><span class="s">·</span>
           <span>GTFS</span><span class="s">·</span><span>Isochrones</span><span class="s">·</span>
           <span>Map Matching</span><span class="s">·</span><span>Matrix API</span><span class="s">·</span>
-          <span>VRP</span><span class="s">·</span>
+          <span>Routing Engine</span><span class="s">·</span><span>GPS Pings</span><span class="s">·</span><span>Slot Booking</span><span class="s">·</span><span>Helm</span><span class="s">·</span><span>HPA</span><span class="s">·</span><span>Ruby on Rails</span><span class="s">·</span><span>Ocean Tracking</span><span class="s">·</span><span>Event-Driven</span><span class="s">·</span><span>VRP</span><span class="s">·</span>
         </div>
         <div class="marquee-track" aria-hidden="true">
           <span>Valhalla</span><span class="s">·</span><span>OSRM</span><span class="s">·</span>
@@ -116,7 +116,7 @@
           <span>Kubernetes</span><span class="s">·</span><span>PostGIS</span><span class="s">·</span>
           <span>GTFS</span><span class="s">·</span><span>Isochrones</span><span class="s">·</span>
           <span>Map Matching</span><span class="s">·</span><span>Matrix API</span><span class="s">·</span>
-          <span>VRP</span><span class="s">·</span>
+          <span>Routing Engine</span><span class="s">·</span><span>GPS Pings</span><span class="s">·</span><span>Slot Booking</span><span class="s">·</span><span>Helm</span><span class="s">·</span><span>HPA</span><span class="s">·</span><span>Ruby on Rails</span><span class="s">·</span><span>Ocean Tracking</span><span class="s">·</span><span>Event-Driven</span><span class="s">·</span><span>VRP</span><span class="s">·</span>
         </div>
       </div>
     </section>
@@ -181,6 +181,30 @@
              cost model, cutover plan, no surprises.</p>
           <span class="card-tag">own your stack</span>
         </article>
+
+        <article class="card reveal" style="--d:.3s">
+          <div class="card-ic">&#128225;</div>
+          <h3>GPS ping ingestion at scale</h3>
+          <p>Streaming device pings into real-time vehicle state — moving, idle, stopped — with
+             clean storage, geofencing and event triggers that don't fall over under load.</p>
+          <span class="card-tag">real-time telematics</span>
+        </article>
+
+        <article class="card reveal" style="--d:.35s">
+          <div class="card-ic">&#128197;</div>
+          <h3>Delivery slot-booking engines</h3>
+          <p>Capacity- and feasibility-aware time-slot booking wired straight into routing — so the
+             promise you make at checkout is one the fleet can actually keep.</p>
+          <span class="card-tag">capacity aware</span>
+        </article>
+
+        <article class="card reveal" style="--d:.4s">
+          <div class="card-ic">&#9762;</div>
+          <h3>Kubernetes for routing workloads</h3>
+          <p>HPA autoscaling, Helm-packaged deploys, resource tuning and zero-downtime rollouts —
+             routing infrastructure that scales up for peak and back down for the bill.</p>
+          <span class="card-tag">HPA · Helm</span>
+        </article>
       </div>
     </section>
 
@@ -191,10 +215,10 @@
           <p class="kicker">// about me</p>
           <h2>I've been living in the <span class="hl">routing graph</span> for years.</h2>
           <p class="sub">
-            At FarEye I build the routing and optimization brains behind last-mile delivery —
-            billions of stops, thousands of routes, real vehicles on real roads. Along the way
-            I've stood up Valhalla and OSRM from raw OSM to hardened production more times than
-            I can count.
+            At FarEye I architect the real-time engine behind last-mile logistics — GPS-ping
+            processing, alerts, slot-booking and multi-point routing for real fleets on real
+            roads. Alongside that I take Valhalla and OSRM from raw OSM all the way to hardened,
+            autoscaling production on Kubernetes.
           </p>
           <p class="sub">
             Outside my day job I take that same playbook to <strong>other teams as a

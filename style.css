@@ -48,21 +48,37 @@ body {
 
 /* ---------- Ambient background ---------- */
 .bg-grid {
-  position: fixed; inset: 0; z-index: -2;
+  position: fixed; inset: -90px; z-index: -3;
   background-image:
     linear-gradient(rgba(74,222,128,.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(74,222,128,.045) 1px, transparent 1px);
   background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 70% at 50% 12%, #000 55%, transparent 100%);
+  will-change: transform;
 }
 .bg-glow {
-  position: fixed; z-index: -1; inset: 0;
+  position: fixed; z-index: -1; inset: -90px;
   background:
     radial-gradient(600px 380px at 82% 4%, rgba(45,212,191,.14), transparent 70%),
     radial-gradient(560px 420px at 12% 8%, rgba(74,222,128,.16), transparent 70%),
     radial-gradient(700px 500px at 50% 120%, rgba(34,197,94,.10), transparent 70%);
   pointer-events: none;
+  will-change: transform;
 }
+/* Interactive route-node network (injected by script.js) */
+.bg-net {
+  position: fixed; inset: 0; z-index: -2;
+  pointer-events: none;
+  will-change: transform;
+}
+/* Cursor spotlight that follows the mouse */
+.bg-spot {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  opacity: 0; transition: opacity .6s ease;
+  background: radial-gradient(320px 320px at var(--spot-x, 50%) var(--spot-y, 50%),
+              rgba(74,222,128,.10), transparent 65%);
+}
+.bg-spot.on { opacity: 1; }
 
 /* ---------- Shared layout ---------- */
 .section {

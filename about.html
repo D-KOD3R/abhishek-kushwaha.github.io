@@ -52,10 +52,13 @@
           <h2>The short version</h2>
           <p>
             I'm a Principal Engineer at <strong>FarEye</strong>, where I architect the real-time
-            brains of last-mile logistics — a fleet-scale alerts engine (route deviation,
-            geofence, ETA, stoppage, overspeeding), automatic trip closure, live device-ping
-            ingestion, and a redesigned multi-point pickup/delivery model for milk-run and
-            less-than-truckload shipping. Vehicles, maps, routes and telematics, in real time.
+            brains of logistics — a <strong>scalable, event-driven alerting system</strong> (route
+            deviation, geofence, ETA, stoppage, overspeeding), automatic trip closure, live
+            device-ping ingestion at scale, delivery <strong>slot-booking</strong>, and a
+            redesigned multi-point pickup/delivery model for milk-run and less-than-truckload
+            shipping. It spans both <strong>land-based GPS tracking</strong> of vehicles and
+            <strong>ocean tracking</strong> of shipping containers — telematics in real time,
+            across sea and road.
           </p>
           <p>
             I've been building software for over a decade — from Mobiloitte and U2opia to
@@ -64,15 +67,26 @@
             routing</strong>: <span class="hl">Valhalla</span> and <span class="hl">OSRM</span>,
             OpenStreetMap data, costing models, distance/time matrices and map matching.
           </p>
+          <p>
+            And I don't just prototype them. I've taken routing engines to <strong>production the
+            hard way</strong> — real traffic, real map refreshes, real uptime — running on
+            <strong>Kubernetes</strong> with autoscaling, health checks and zero-downtime
+            rollouts. That production scar tissue is exactly what I bring to consulting clients.
+          </p>
 
           <h2>What I'm actually good at</h2>
           <ul class="check">
-            <li>Standing up Valhalla &amp; OSRM from scratch on OSM data</li>
+            <li>Building &amp; productionizing routing engines end-to-end — Valhalla &amp; OSRM on OSM data</li>
             <li>Custom costing models — trucks, restrictions, time-based access, last-mile rules</li>
             <li>Fast N×N distance/time matrices that feed VRP and dispatch</li>
             <li>Map matching, isochrones, snapping and elevation</li>
+            <li>GPS ping ingestion &amp; processing at scale — real-time state (moving / idle / stopped)</li>
+            <li>Land-based vehicle tracking &amp; ocean container/vessel tracking</li>
+            <li>Scalable, event-driven alerting systems (real-time, high-throughput)</li>
+            <li>Delivery slot-booking &amp; capacity/feasibility engines</li>
+            <li>Kubernetes in depth — HPA autoscaling, rolling deploys, resource tuning, Helm</li>
+            <li>Ruby on Rails — admin tooling to production services</li>
             <li>OSM &amp; GTFS data pipelines with zero-downtime refreshes</li>
-            <li>Scaling routing on Kubernetes with real observability</li>
             <li>Migrating teams off paid Google/Mapbox APIs to self-hosted stacks</li>
           </ul>
 
@@ -111,8 +125,8 @@
 <span class="c-key">location</span> : Noida, India
 <span class="c-key">focus</span>    : routing · optimization
 <span class="c-key">engines</span>  : Valhalla, OSRM
-<span class="c-key">langs</span>    : C++, Python, Go
-<span class="c-key">infra</span>    : Docker, K8s, PostGIS
+<span class="c-key">langs</span>    : Ruby/Rails, Python, Go, C++
+<span class="c-key">infra</span>    : Docker, K8s (HPA, Helm), PostGIS
 <span class="c-key">data</span>     : OpenStreetMap, GTFS
 <span class="c-key">since</span>    : routing since 2018
 <span class="c-key">consults</span> : <span class="c-green">yes — ask me</span>
@@ -167,8 +181,9 @@
           <div class="tl-body">
             <span class="tl-when">Oct 2020 – Present · FarEye</span>
             <h3>Principal Engineer</h3>
-            <p>Architecting real-time logistics: the alerts engine (route-deviation, geofence,
-               ETA, stoppage, overspeeding), automatic trip closure, live device-ping ingestion,
+            <p>Architecting real-time logistics: a scalable event-driven alerting system (route-deviation, geofence, ETA, stoppage,
+               overspeeding), automatic trip closure, live GPS-ping ingestion across land vehicles
+               and ocean container tracking,
                and a redesigned multi-point pickup/delivery model for milk-run &amp; LTL. Maps,
                routes and telematics at fleet scale — now re-platforming the whole product.</p>
           </div>
