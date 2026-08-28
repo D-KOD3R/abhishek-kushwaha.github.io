@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Abhishek Kushwaha | Routing Engine Engineer</title>
+  <meta name="description" content="Abhishek Kushwaha — Principal Engineer building routing and optimization for last-mile logistics, and consulting on self-hosted Valhalla & OSRM." />
+  <meta name="theme-color" content="#05070a" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="work-with-me.html" class="nav-cta">Work with me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <p class="eyebrow reveal"><span class="blink">$</span> cat about.md</p>
+      <h1 class="reveal" style="--d:.05s">The engineer behind<br />the <span class="hl">routes</span>.</h1>
+      <p class="lede reveal" style="--d:.1s">
+        I'm Abhishek — I spend my days turning maps into decisions: which vehicle, which road,
+        which order, how fast. I've made a career out of the unglamorous, high-stakes plumbing
+        that makes routing actually work in production.
+      </p>
+    </section>
+
+    <!-- BIO + PORTRAIT TERMINAL -->
+    <section class="section about-main">
+      <div class="about-two">
+        <div class="prose reveal">
+          <h2>The short version</h2>
+          <p>
+            I'm a Principal Engineer at <strong>FarEye</strong>, where I architect the real-time
+            brains of last-mile logistics — a fleet-scale alerts engine (route deviation,
+            geofence, ETA, stoppage, overspeeding), automatic trip closure, live device-ping
+            ingestion, and a redesigned multi-point pickup/delivery model for milk-run and
+            less-than-truckload shipping. Vehicles, maps, routes and telematics, in real time.
+          </p>
+          <p>
+            I've been building software for over a decade — from Mobiloitte and U2opia to
+            Engineer.ai and now FarEye — and the constant thread is <strong>maps that have to
+            make decisions</strong>. That's what pulled me deep into <strong>open-source
+            routing</strong>: <span class="hl">Valhalla</span> and <span class="hl">OSRM</span>,
+            OpenStreetMap data, costing models, distance/time matrices and map matching.
+          </p>
+
+          <h2>What I'm actually good at</h2>
+          <ul class="check">
+            <li>Standing up Valhalla &amp; OSRM from scratch on OSM data</li>
+            <li>Custom costing models — trucks, restrictions, time-based access, last-mile rules</li>
+            <li>Fast N×N distance/time matrices that feed VRP and dispatch</li>
+            <li>Map matching, isochrones, snapping and elevation</li>
+            <li>OSM &amp; GTFS data pipelines with zero-downtime refreshes</li>
+            <li>Scaling routing on Kubernetes with real observability</li>
+            <li>Migrating teams off paid Google/Mapbox APIs to self-hosted stacks</li>
+          </ul>
+
+          <h2>Why I consult on the side</h2>
+          <p>
+            Most teams that need self-hosted routing hit the same wall: the demos are easy, but
+            production is a maze of data pipelines, costing quirks, scaling traps and silent
+            correctness bugs. I've already walked that maze — many times — so I help other teams
+            skip the year of trial-and-error and ship a routing stack they <strong>own and
+            understand</strong>. It keeps my hands on interesting problems, and it saves clients
+            eye-watering API bills.
+          </p>
+
+          <h2>Off the clock</h2>
+          <p>
+            When I'm not thinking about graphs, I'm usually reading about them anyway — cartography,
+            distributed systems, and the strange beauty of OpenStreetMap. I like tools that are
+            fast, boring and dependable, and code that someone else can pick up without a séance.
+          </p>
+        </div>
+
+        <aside class="about-side">
+          <figure class="portrait reveal">
+            <img src="assets/abhishek.jpg" alt="Abhishek Kushwaha" width="800" height="800" loading="lazy" />
+            <figcaption><span class="status-dot"></span> Abhishek Kushwaha · routing engineer</figcaption>
+          </figure>
+          <div class="terminal reveal" style="--d:.1s">
+            <div class="term-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="term-title">whoami.sh</span>
+            </div>
+            <pre class="term-body"><span class="c-dim">$</span> ./whoami.sh
+<span class="c-key">name</span>     : Abhishek Kushwaha
+<span class="c-key">title</span>    : Principal Engineer
+<span class="c-key">company</span>  : FarEye
+<span class="c-key">location</span> : Noida, India
+<span class="c-key">focus</span>    : routing · optimization
+<span class="c-key">engines</span>  : Valhalla, OSRM
+<span class="c-key">langs</span>    : C++, Python, Go
+<span class="c-key">infra</span>    : Docker, K8s, PostGIS
+<span class="c-key">data</span>     : OpenStreetMap, GTFS
+<span class="c-key">since</span>    : routing since 2018
+<span class="c-key">consults</span> : <span class="c-green">yes — ask me</span>
+<span class="c-dim">$</span> <span class="cursor">&#9608;</span></pre>
+          </div>
+
+          <div class="side-cta reveal" style="--d:.15s">
+            <h3>Have a routing problem?</h3>
+            <p>Self-hosting Valhalla or OSRM, or drowning in Maps API costs? Let's talk.</p>
+            <a href="work-with-me.html" class="btn btn-primary btn-block"><span class="btn-glyph">&#9873;</span> Work with me</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section">
+      <div class="section-head reveal">
+        <p class="kicker">// the path</p>
+        <h2>How I got into the <span class="hl">weeds</span>.</h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="tl-dot"></span>
+          <div class="tl-body">
+            <span class="tl-when">Oct 2015 – Jul 2017 · Mobiloitte</span>
+            <h3>Junior Software Developer</h3>
+            <p>Where it started — turning business strategy into working software, owning technical
+               process and untangling whatever broke. The years I learned to ship.</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.05s">
+          <span class="tl-dot"></span>
+          <div class="tl-body">
+            <span class="tl-when">Jul 2017 – Aug 2018 · U2opia Mobile</span>
+            <h3>Software Developer</h3>
+            <p>Built on <strong>Fanmojo</strong>, a fantasy-league platform at real consumer scale —
+               a crash course in performance and reliability under live user load.</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.1s">
+          <span class="tl-dot"></span>
+          <div class="tl-body">
+            <span class="tl-when">Sep 2018 – Oct 2020 · Engineer.ai</span>
+            <h3>Software Engineer</h3>
+            <p>Worked on <strong>Builder</strong> — an "online assembly line" for software — where
+               automation, tooling and human talent collide to assemble products fast.</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.15s">
+          <span class="tl-dot accent"></span>
+          <div class="tl-body">
+            <span class="tl-when">Oct 2020 – Present · FarEye</span>
+            <h3>Principal Engineer</h3>
+            <p>Architecting real-time logistics: the alerts engine (route-deviation, geofence,
+               ETA, stoppage, overspeeding), automatic trip closure, live device-ping ingestion,
+               and a redesigned multi-point pickup/delivery model for milk-run &amp; LTL. Maps,
+               routes and telematics at fleet scale — now re-platforming the whole product.</p>
+          </div>
+        </li>
+        <li class="reveal" style="--d:.2s">
+          <span class="tl-dot accent"></span>
+          <div class="tl-body">
+            <span class="tl-when">On the side</span>
+            <h3>Consulting on self-hosted routing</h3>
+            <p>Helping other teams stand up and productionize <span class="hl">Valhalla</span> &amp;
+               <span class="hl">OSRM</span> — so they own their routing instead of renting it from
+               Google.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta reveal">
+      <div class="cta-inner">
+        <p class="kicker center">// let's build</p>
+        <h2>Let's put your routing <span class="hl">in production</span>.</h2>
+        <p class="sub center">Free discovery call — no pitch deck, just your problem and how I'd solve it.</p>
+        <div class="hero-actions center">
+          <a href="work-with-me.html" class="btn btn-primary"><span class="btn-glyph">&#9873;</span> Work with me</a>
+          <a href="mailto:8.7.1993abhishek@gmail.com?subject=Routing%20consulting%20enquiry" class="btn btn-ghost"><span class="btn-glyph">&#9993;</span> Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-col">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+      </a>
+      <p class="footer-tag">Self-hosted routing, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="work-with-me.html">Work with me</a>
+      <a href="mailto:8.7.1993abhishek@gmail.com">Email</a>
+      <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Abhishek Kushwaha · Built &amp; hosted on the edge.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

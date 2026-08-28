@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work with me — Valhalla & OSRM Consulting | Abhishek Kushwaha</title>
+  <meta name="description" content="Consulting to set up, scale and productionize self-hosted Valhalla and OSRM. Discovery call, setup sprint, productionization and ongoing retainer." />
+  <meta name="theme-color" content="#05070a" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="work-with-me.html" class="nav-cta active">Work with me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="page-hero">
+      <p class="eyebrow reveal"><span class="blink">$</span> ./hire-me --routing</p>
+      <h1 class="reveal" style="--d:.05s">Get Valhalla &amp; OSRM<br /><span class="hl">into production</span>.</h1>
+      <p class="lede reveal" style="--d:.1s">
+        I help startups and enterprises stand up self-hosted routing engines the right way —
+        fast, correct, scalable, and cheap to run. You keep control of your stack; I bring years
+        of scar tissue so you don't have to earn your own.
+      </p>
+      <div class="hero-actions reveal" style="--d:.15s">
+        <a href="#contact" class="btn btn-primary"><span class="btn-glyph">&#9993;</span> Start the conversation</a>
+        <a href="#packages" class="btn btn-ghost"><span class="btn-glyph">&#9776;</span> See packages</a>
+      </div>
+    </section>
+
+    <!-- VALUE PROPS -->
+    <section class="section">
+      <div class="value-row">
+        <div class="value reveal">
+          <span class="value-num">01</span>
+          <h3>Stop renting your routes</h3>
+          <p>Google &amp; Mapbox APIs meter every request. Self-hosted Valhalla/OSRM turn that
+             recurring bill into fixed, predictable infra you control.</p>
+        </div>
+        <div class="value reveal" style="--d:.07s">
+          <span class="value-num">02</span>
+          <h3>Skip the year of mistakes</h3>
+          <p>Costing quirks, tile builds, matrix scaling, correctness traps — I've hit them all.
+             You get the shortcut, not the maze.</p>
+        </div>
+        <div class="value reveal" style="--d:.14s">
+          <span class="value-num">03</span>
+          <h3>Built to actually run</h3>
+          <p>Not a demo that dies under load — autoscaling, monitoring, fresh data pipelines and
+             a runbook your team can own after I leave.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="section" id="packages">
+      <div class="section-head reveal">
+        <p class="kicker">// engagements</p>
+        <h2>Ways we can <span class="hl">work together</span>.</h2>
+        <p class="sub">Start small with a call. Scale up to a full production rollout. Everything is
+           scoped to your infra and your constraints.</p>
+      </div>
+
+      <div class="pricing">
+        <article class="plan reveal">
+          <h3 class="plan-name">Discovery call</h3>
+          <p class="plan-price">Free <span>· 30 min</span></p>
+          <p class="plan-desc">Tell me your routing problem. I'll tell you honestly whether
+             self-hosting fits, and how I'd approach it.</p>
+          <ul class="plan-list">
+            <li>Architecture sanity check</li>
+            <li>Rough cost &amp; effort estimate</li>
+            <li>Clear next step — no obligation</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-block">Book a call</a>
+        </article>
+
+        <article class="plan featured reveal" style="--d:.07s">
+          <span class="plan-badge">Most popular</span>
+          <h3 class="plan-name">Setup sprint</h3>
+          <p class="plan-price">Fixed scope <span>· 1–3 wks</span></p>
+          <p class="plan-desc">A working, self-hosted Valhalla or OSRM running in <em>your</em>
+             cloud, wired to your data, with the endpoints you need.</p>
+          <ul class="plan-list">
+            <li>Engine stood up on your OSM extract</li>
+            <li>Route · matrix · isochrone · map-match</li>
+            <li>Dockerized &amp; deploy-ready</li>
+            <li>Handover docs + walkthrough</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-block">Let's scope it</a>
+        </article>
+
+        <article class="plan reveal" style="--d:.14s">
+          <h3 class="plan-name">Productionization</h3>
+          <p class="plan-price">Project <span>· 3–8 wks</span></p>
+          <p class="plan-desc">Take it from "runs on my machine" to "survives Black Friday" —
+             scale, reliability and automated data refresh.</p>
+          <ul class="plan-list">
+            <li>K8s autoscaling &amp; HA</li>
+            <li>Custom costing / truck rules</li>
+            <li>Matrix tuning for high RPS</li>
+            <li>Monitoring, load tests, runbook</li>
+            <li>Zero-downtime OSM refresh pipeline</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-block">Plan the rollout</a>
+        </article>
+
+        <article class="plan reveal" style="--d:.21s">
+          <h3 class="plan-name">Retainer</h3>
+          <p class="plan-price">Monthly <span>· ongoing</span></p>
+          <p class="plan-desc">Keep me on call. Tuning, upgrades, new regions and a routing expert
+             in your corner when things get weird.</p>
+          <ul class="plan-list">
+            <li>Priority support &amp; reviews</li>
+            <li>Performance &amp; cost tuning</li>
+            <li>New regions / features</li>
+            <li>Team enablement</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-block">Talk retainer</a>
+        </article>
+      </div>
+      <p class="fineprint reveal">Engagements are done alongside my full-time role, in evenings/weekends
+         and agreed windows. Pricing shared after the discovery call, once scope is clear.</p>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section">
+      <div class="section-head reveal">
+        <p class="kicker">// how it goes</p>
+        <h2>A simple, <span class="hl">no-drama</span> process.</h2>
+      </div>
+      <div class="process">
+        <div class="step reveal"><span>1</span><h3>Call</h3><p>We talk through your routing problem and constraints.</p></div>
+        <div class="step reveal" style="--d:.05s"><span>2</span><h3>Scope</h3><p>I send a clear plan, timeline and fixed scope.</p></div>
+        <div class="step reveal" style="--d:.1s"><span>3</span><h3>Build</h3><p>I set it up in your infra, in the open, with updates.</p></div>
+        <div class="step reveal" style="--d:.15s"><span>4</span><h3>Handover</h3><p>Docs, walkthrough, runbook — your team owns it.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-sec" id="contact">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="kicker">// get in touch</p>
+          <h2>Tell me about your <span class="hl">routing problem</span>.</h2>
+          <p class="sub">Fill this in and it'll open a pre-written email to me — or just reach out
+             directly. I read every message.</p>
+          <ul class="contact-list">
+            <li><span class="ci">&#9993;</span> <a href="mailto:8.7.1993abhishek@gmail.com">8.7.1993abhishek@gmail.com</a></li>
+            <li><span class="ci">&#9873;</span> Valhalla · OSRM · route optimization</li>
+            <li><span class="ci">&#9881;</span> <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">github.com/D-KOD3R</a></li>
+            <li><span class="ci">in</span> <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">linkedin.com/in/d-kod3r</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" style="--d:.1s">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Router" />
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" required placeholder="jane@company.com" />
+          </div>
+          <div class="field">
+            <label for="engine">What do you need?</label>
+            <select id="engine" name="engine">
+              <option>Self-host Valhalla</option>
+              <option>Self-host OSRM</option>
+              <option>Migrate off Google / Mapbox</option>
+              <option>Scale / productionize existing setup</option>
+              <option>Distance / time matrix at scale</option>
+              <option>Custom costing / truck routing</option>
+              <option>Not sure yet — let's talk</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Tell me more</label>
+            <textarea id="message" name="message" rows="4" placeholder="Our fleet does ~50k stops/day and our Maps bill is out of control..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block"><span class="btn-glyph">&#9993;</span> Send message</button>
+          <p class="form-note" id="formNote" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-col">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+      </a>
+      <p class="footer-tag">Self-hosted routing, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="work-with-me.html">Work with me</a>
+      <a href="mailto:8.7.1993abhishek@gmail.com">Email</a>
+      <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Abhishek Kushwaha · Built &amp; hosted on the edge.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

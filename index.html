@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Kushwaha — Routing Engine Engineer & Valhalla / OSRM Consultant</title>
+  <meta name="description" content="Principal Engineer specializing in self-hosted routing engines. I help teams set up, scale and productionize Valhalla and OSRM — and stop paying Google Maps API bills." />
+  <meta name="theme-color" content="#05070a" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Abhishek Kushwaha — Valhalla / OSRM Consultant" />
+  <meta property="og:description" content="I set up, scale and productionize self-hosted routing engines. Own your routing stack." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/abhishek.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient route grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="work-with-me.html" class="nav-cta">Work with me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <div class="hero-id">
+          <img class="avatar" src="assets/abhishek.jpg" alt="Abhishek Kushwaha" width="800" height="800" loading="eager" />
+          <span class="eyebrow"><span class="blink">$</span> whoami — available for consulting</span>
+        </div>
+        <h1>
+          <span class="hi">Hello, World. I'm</span>
+          Abhishek<br />Kushwaha
+        </h1>
+        <p class="lede">
+          I make maps route. I design, scale and <strong>productionize
+          self-hosted routing engines</strong> — <span class="hl">Valhalla</span> &amp;
+          <span class="hl">OSRM</span> — so your team owns its routing stack instead of
+          renting it from Google.
+        </p>
+        <div class="hero-actions">
+          <a href="work-with-me.html" class="btn btn-primary">
+            <span class="btn-glyph">&#9873;</span> Work with me
+          </a>
+          <a href="index.html#services" class="btn btn-ghost">
+            <span class="btn-glyph">&lt;/&gt;</span> What I do
+          </a>
+        </div>
+        <ul class="hero-badges">
+          <li><b>6+ yrs</b> building logistics software</li>
+          <li><b>2+ yrs</b> architecting at FarEye</li>
+          <li><b>$0</b> Maps API bills after migration</li>
+        </ul>
+      </div>
+
+      <!-- Terminal / neofetch panel -->
+      <div class="terminal reveal" style="--d:.15s">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title">abhishek@routing-engine: ~</span>
+        </div>
+        <pre class="term-body"><span class="c-dim">$</span> neofetch
+<span class="c-pin">  o---o</span>      <span class="c-green">abhishek</span><span class="c-dim">@</span><span class="c-cyan">routing-engine</span>
+<span class="c-pin"> /     \</span>     <span class="c-dim">------------------------</span>
+<span class="c-pin">o   o   o</span>    <span class="c-key">Role</span>:    Principal Engineer @ FarEye
+<span class="c-pin"> \   |  /</span>    <span class="c-key">Domain</span>:  Routing · Optimization · Geo
+<span class="c-pin">  o--o--o</span>    <span class="c-key">Engines</span>: Valhalla, OSRM, GraphHopper
+<span class="c-pin">     |</span>       <span class="c-key">Stack</span>:   C++, Python, Go, Docker, K8s
+<span class="c-pin">     x</span>       <span class="c-key">Data</span>:    OpenStreetMap · PBF · GTFS
+              <span class="c-key">Scale</span>:   last-mile telematics @ fleet scale
+              <span class="c-key">Uptime</span>:  shipping software since 2015
+<span class="c-dim">$</span> ./optimize --routes --realtime <span class="cursor">&#9608;</span></pre>
+      </div>
+    </section>
+
+    <!-- ================= STACK MARQUEE ================= -->
+    <section class="marquee-wrap" id="stack" aria-label="Technology stack">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>Valhalla</span><span class="s">·</span><span>OSRM</span><span class="s">·</span>
+          <span>OpenStreetMap</span><span class="s">·</span><span>GraphHopper</span><span class="s">·</span>
+          <span>C++</span><span class="s">·</span><span>Python</span><span class="s">·</span>
+          <span>Go</span><span class="s">·</span><span>Docker</span><span class="s">·</span>
+          <span>Kubernetes</span><span class="s">·</span><span>PostGIS</span><span class="s">·</span>
+          <span>GTFS</span><span class="s">·</span><span>Isochrones</span><span class="s">·</span>
+          <span>Map Matching</span><span class="s">·</span><span>Matrix API</span><span class="s">·</span>
+          <span>VRP</span><span class="s">·</span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span>Valhalla</span><span class="s">·</span><span>OSRM</span><span class="s">·</span>
+          <span>OpenStreetMap</span><span class="s">·</span><span>GraphHopper</span><span class="s">·</span>
+          <span>C++</span><span class="s">·</span><span>Python</span><span class="s">·</span>
+          <span>Go</span><span class="s">·</span><span>Docker</span><span class="s">·</span>
+          <span>Kubernetes</span><span class="s">·</span><span>PostGIS</span><span class="s">·</span>
+          <span>GTFS</span><span class="s">·</span><span>Isochrones</span><span class="s">·</span>
+          <span>Map Matching</span><span class="s">·</span><span>Matrix API</span><span class="s">·</span>
+          <span>VRP</span><span class="s">·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="section-head reveal">
+        <p class="kicker">// what I do</p>
+        <h2>Routing infrastructure, <span class="hl">productionized</span>.</h2>
+        <p class="sub">
+          Anyone can <code>docker run</code> a routing container. Making it survive real
+          traffic, real map updates and real customers is a different sport. That's the part
+          I've done over and over — and the part I'll do for you.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-ic">&#9873;</div>
+          <h3>Self-host Valhalla &amp; OSRM</h3>
+          <p>Stand up your own routing engine on OpenStreetMap data — route, matrix, isochrone,
+             map-matching — running in your cloud, on your terms.</p>
+          <span class="card-tag">kill the Google Maps bill</span>
+        </article>
+
+        <article class="card reveal" style="--d:.05s">
+          <div class="card-ic">&#8644;</div>
+          <h3>Distance &amp; time matrices at scale</h3>
+          <p>Sub-second N×N matrices feeding VRP and dispatch. I've tuned Valhalla and OSRM
+             for high-throughput matrix workloads without the latency cliff.</p>
+          <span class="card-tag">high-throughput</span>
+        </article>
+
+        <article class="card reveal" style="--d:.1s">
+          <div class="card-ic">&#9881;</div>
+          <h3>Custom costing &amp; truck routing</h3>
+          <p>Vehicle restrictions, weight/height limits, turn penalties, time-based access,
+             hazmat and last-mile constraints baked into the graph.</p>
+          <span class="card-tag">domain-aware</span>
+        </article>
+
+        <article class="card reveal" style="--d:.15s">
+          <div class="card-ic">&#8635;</div>
+          <h3>OSM data &amp; tile pipelines</h3>
+          <p>Automated PBF extracts, tile/graph builds and scheduled refreshes so your map is
+             never months stale — with zero-downtime swaps.</p>
+          <span class="card-tag">always fresh</span>
+        </article>
+
+        <article class="card reveal" style="--d:.2s">
+          <div class="card-ic">&#9741;</div>
+          <h3>Scale, HA &amp; observability</h3>
+          <p>Kubernetes autoscaling, health checks, caching, load tests and dashboards — the
+             boring reliability that keeps routing up at 3am.</p>
+          <span class="card-tag">production-grade</span>
+        </article>
+
+        <article class="card reveal" style="--d:.25s">
+          <div class="card-ic">&#10141;</div>
+          <h3>Migrate off Google / Mapbox</h3>
+          <p>A measured migration path from paid APIs to self-hosted routing — parity tests,
+             cost model, cutover plan, no surprises.</p>
+          <span class="card-tag">own your stack</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT PREVIEW ================= -->
+    <section class="section about-preview">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="kicker">// about me</p>
+          <h2>I've been living in the <span class="hl">routing graph</span> for years.</h2>
+          <p class="sub">
+            At FarEye I build the routing and optimization brains behind last-mile delivery —
+            billions of stops, thousands of routes, real vehicles on real roads. Along the way
+            I've stood up Valhalla and OSRM from raw OSM to hardened production more times than
+            I can count.
+          </p>
+          <p class="sub">
+            Outside my day job I take that same playbook to <strong>other teams as a
+            consultant</strong> — helping startups and enterprises skip the year of trial and
+            error and get a routing stack they actually control.
+          </p>
+          <a href="about.html" class="link-arrow">Read the full story <span>&#8594;</span></a>
+        </div>
+
+        <div class="stat-panel reveal" style="--d:.1s">
+          <div class="stat"><b>10+</b><span>years shipping software</span></div>
+          <div class="stat"><b>5+</b><span>years at FarEye</span></div>
+          <div class="stat"><b>2015</b><span>shipping since</span></div>
+          <div class="stat"><b>2</b><span>engines mastered</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section cta reveal">
+      <div class="cta-inner">
+        <p class="kicker center">// let's build</p>
+        <h2>Need Valhalla or OSRM in production —<br /><span class="hl">without the pain</span>?</h2>
+        <p class="sub center">
+          Book a free discovery call. Tell me your routing problem; I'll tell you exactly how
+          I'd solve it, self-hosted, in your infra.
+        </p>
+        <div class="hero-actions center">
+          <a href="work-with-me.html" class="btn btn-primary"><span class="btn-glyph">&#9873;</span> Work with me</a>
+          <a href="mailto:8.7.1993abhishek@gmail.com?subject=Routing%20consulting%20enquiry" class="btn btn-ghost"><span class="btn-glyph">&#9993;</span> Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-col">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-text">abhishek<span class="brand-dot">.</span>routes</span>
+      </a>
+      <p class="footer-tag">Self-hosted routing, done right.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="work-with-me.html">Work with me</a>
+      <a href="mailto:8.7.1993abhishek@gmail.com">Email</a>
+      <a href="https://github.com/D-KOD3R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/d-kod3r/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Abhishek Kushwaha · Built &amp; hosted on the edge.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
