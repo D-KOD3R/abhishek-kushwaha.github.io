@@ -34,6 +34,7 @@
       <a href="index.html" class="active">Home</a>
       <a href="about.html">About</a>
       <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
       <a href="index.html#stack">Stack</a>
       <a href="work-with-me.html" class="nav-cta">Work with me</a>
     </nav>
@@ -55,9 +56,10 @@
           Abhishek<br />Kushwaha
         </h1>
         <p class="lede">
-          I make maps route. I design, scale and <strong>productionize
-          self-hosted routing engines</strong> — <span class="hl">Valhalla</span> &amp;
-          <span class="hl">OSRM</span> — so your team owns its routing stack instead of
+          <strong>Roads in. Routes out.</strong> I'm a software engineer who'd rather
+          <em>engineer</em> than just build — I design, scale and productionize
+          <strong>self-hosted routing engines</strong> (<span class="hl">Valhalla</span> &amp;
+          <span class="hl">OSRM</span>) so your team owns its routing stack instead of
           renting it from Google.
         </p>
         <div class="hero-actions">
@@ -69,8 +71,8 @@
           </a>
         </div>
         <ul class="hero-badges">
-          <li><b>6+ yrs</b> building logistics software</li>
-          <li><b>2+ yrs</b> architecting at FarEye</li>
+          <li><b>10+ yrs</b> engineering software</li>
+          <li><b>5+ yrs</b> building logistics @ FarEye</li>
           <li><b>$0</b> Maps API bills after migration</li>
         </ul>
       </div>
@@ -208,6 +210,51 @@
       </div>
     </section>
 
+    <!-- ================= CASE STUDIES ================= -->
+    <section class="section" id="work">
+      <div class="section-head reveal">
+        <p class="kicker">// selected work</p>
+        <h2>Case studies from the <span class="hl">routing trenches</span>.</h2>
+        <p class="sub">A few representative problems I've solved with self-hosted routing —
+           anonymized, but the engineering is real.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case reveal">
+          <span class="case-tag">Valhalla</span>
+          <h3>Cutting the Google Directions bill to near-zero</h3>
+          <p><b class="cx">Problem</b> A last-mile fleet was metered on every Google Directions
+             call — costs scaled linearly with growth, and truck constraints were impossible.</p>
+          <p><b class="cx">What I did</b> Stood up Valhalla on OpenStreetMap in their cloud, built
+             a custom truck costing profile (weight/height/turn rules) and an automated tile-refresh
+             pipeline, all containerized on Kubernetes.</p>
+          <div class="case-metric"><b>~90%</b><span>lower routing spend, self-owned stack</span></div>
+        </article>
+
+        <article class="case reveal" style="--d:.07s">
+          <span class="case-tag">OSRM</span>
+          <h3>Sub-second matrices feeding the optimizer</h3>
+          <p><b class="cx">Problem</b> Route optimization was starved — the distance/time matrix API
+             was too slow and too costly to compute the N×N inputs a VRP solver needs.</p>
+          <p><b class="cx">What I did</b> Deployed OSRM with the MLD pipeline, tuned it for
+             high-throughput <code>/table</code> queries, and put it behind autoscaling with caching
+             so peak dispatch never stalls.</p>
+          <div class="case-metric"><b>&lt;1s</b><span>large matrices, high-RPS, no latency cliff</span></div>
+        </article>
+
+        <article class="case reveal" style="--d:.14s">
+          <span class="case-tag">Routing × Slot booking</span>
+          <h3>Promising delivery windows the fleet can keep</h3>
+          <p><b class="cx">Problem</b> Customers picked delivery slots the operation couldn't
+             actually serve — broken promises, failed deliveries, angry support tickets.</p>
+          <p><b class="cx">What I did</b> Built a capacity- and feasibility-aware slot-booking engine
+             that checks each slot against live routing feasibility before it's offered — so the
+             promise at checkout is one the route can honor.</p>
+          <div class="case-metric"><b>fewer</b><span>failed promises, tighter delivery windows</span></div>
+        </article>
+      </div>
+    </section>
+
     <!-- ================= ABOUT PREVIEW ================= -->
     <section class="section about-preview">
       <div class="about-grid">
@@ -234,6 +281,23 @@
           <div class="stat"><b>2015</b><span>shipping since</span></div>
           <div class="stat"><b>2</b><span>engines mastered</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= CURRENTLY ================= -->
+    <section class="section" id="now">
+      <div class="now-wrap">
+        <div class="now-head reveal">
+          <p class="kicker">// currently</p>
+          <h2>What I'm on <span class="hl">right now</span>.</h2>
+          <p class="now-time"><span class="status-dot"></span> Updated Aug 2026 · Noida, India</p>
+        </div>
+        <ul class="now-list">
+          <li class="reveal"><span class="now-ic">&#9881;</span> Re-platforming FarEye's real-time logistics product into a faster, cleaner stack.</li>
+          <li class="reveal" style="--d:.05s"><span class="now-ic">&#9873;</span> Taking on select <strong>Valhalla / OSRM</strong> consulting engagements on the side.</li>
+          <li class="reveal" style="--d:.1s"><span class="now-ic">&#8644;</span> Tinkering with faster distance-matrix pipelines and custom costing models.</li>
+          <li class="reveal" style="--d:.15s"><span class="now-ic">&#9741;</span> Going deeper on Kubernetes autoscaling for spiky, real-time routing workloads.</li>
+        </ul>
       </div>
     </section>
 

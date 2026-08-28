@@ -189,7 +189,7 @@
         origin: { x: origin.x, y: origin.y },
         dest: { x: dest.x, y: dest.y },
         start: ts,
-        dur: Math.min(1500, Math.max(550, total * 1.1))
+        dur: Math.min(3200, Math.max(1500, total * 2.4))   // slower, calmer solve
       };
     }
 
@@ -273,15 +273,15 @@
         // expanding search ring from the origin (Dijkstra-ish frontier)
         if (p < 1) {
           var er = eased * (dist(route.origin, route.dest) + 90);
-          ctx.strokeStyle = 'rgba(45,212,191,' + (0.28 * (1 - p)).toFixed(3) + ')';
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(45,212,191,' + (0.12 * (1 - p)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
           ctx.beginPath(); ctx.arc(route.origin.x, route.origin.y, er, 0, Math.PI * 2); ctx.stroke();
         }
 
         // revealed portion of the path
         ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(134,255,158,.95)';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = 'rgba(134,255,158,.5)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(route.pts[0].x, route.pts[0].y);
         var acc = 0, done = false;
@@ -297,32 +297,32 @@
         }
         ctx.stroke();
 
-        // glowing "vehicle" head while solving
+        // soft "vehicle" head while solving
         if (p < 1) {
           var hd = pointAt(route, revealLen);
-          ctx.fillStyle = '#86ff9e';
-          ctx.shadowColor = 'rgba(134,255,158,.9)'; ctx.shadowBlur = 12;
-          ctx.beginPath(); ctx.arc(hd.x, hd.y, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(134,255,158,.75)';
+          ctx.shadowColor = 'rgba(134,255,158,.5)'; ctx.shadowBlur = 5;
+          ctx.beginPath(); ctx.arc(hd.x, hd.y, 2.2, 0, Math.PI * 2); ctx.fill();
           ctx.shadowBlur = 0;
         }
 
         // waypoint dots along the route
-        ctx.fillStyle = 'rgba(74,222,128,.9)';
+        ctx.fillStyle = 'rgba(74,222,128,.5)';
         for (i = 1; i < route.pts.length - 1; i++) {
-          ctx.beginPath(); ctx.arc(route.pts[i].x, route.pts[i].y, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(route.pts[i].x, route.pts[i].y, 1.6, 0, Math.PI * 2); ctx.fill();
         }
 
         // origin (depot) marker
-        ctx.strokeStyle = 'rgba(74,222,128,.9)'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(route.origin.x, route.origin.y, 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(74,222,128,.5)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(route.origin.x, route.origin.y, 4.5, 0, Math.PI * 2); ctx.stroke();
 
-        // destination marker: pulsing rings + core
-        var pulse = (ts % 1400) / 1400;
-        ctx.strokeStyle = 'rgba(134,255,158,' + (0.5 * (1 - pulse)).toFixed(3) + ')';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(route.dest.x, route.dest.y, 6 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#86ff9e';
-        ctx.beginPath(); ctx.arc(route.dest.x, route.dest.y, 3.4, 0, Math.PI * 2); ctx.fill();
+        // destination marker: gentle pulsing ring + core
+        var pulse = (ts % 1800) / 1800;
+        ctx.strokeStyle = 'rgba(134,255,158,' + (0.26 * (1 - pulse)).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(route.dest.x, route.dest.y, 5 + pulse * 18, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(134,255,158,.75)';
+        ctx.beginPath(); ctx.arc(route.dest.x, route.dest.y, 2.6, 0, Math.PI * 2); ctx.fill();
       }
 
       /* --- nodes on top --- */
