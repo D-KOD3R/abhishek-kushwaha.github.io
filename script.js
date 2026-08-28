@@ -79,23 +79,25 @@
     });
   }
 
-  /* ---------------------------------------------------------------
-     Interactive background: mouse parallax + cursor spotlight +
-     drifting route-node network. Disabled for reduced-motion.
-     --------------------------------------------------------------- */
-  (function interactiveBackground() {
+  /* ===============================================================
+     Interactive routing background.
+     - drifting node graph  + mouse parallax + cursor spotlight
+     - when the cursor RESTS, that point becomes a "destination":
+       a search expands from the last point and a route is drawn
+       across the graph toward it, like a routing engine solving.
+     Disabled for reduced-motion.
+     =============================================================== */
+  (function routingBackground() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
 
     var grid = document.querySelector('.bg-grid');
     var glow = document.querySelector('.bg-glow');
 
-    // Cursor spotlight layer
     var spot = document.createElement('div');
     spot.className = 'bg-spot';
     document.body.appendChild(spot);
 
-    // Route-node canvas
     var canvas = document.createElement('canvas');
     canvas.className = 'bg-net';
     document.body.appendChild(canvas);
@@ -103,33 +105,39 @@
 
     var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var nodes = [];
+    var depot = { x: 70, y: 0 };
+
+    function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
 
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      depot = { x: 70, y: H - 80 };
 
-      // node count scales with viewport, capped for performance
-      var count = Math.max(24, Math.min(56, Math.round((W * H) / 30000)));
+      var count = Math.max(28, Math.min(64, Math.round((W * H) / 26000)));
       nodes = [];
       for (var i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          r: Math.random() * 1.6 + 0.8
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.18,
+          r: Math.random() * 1.5 + 0.8,
+          hl: 0            // highlight energy (0..1), decays each frame
         });
       }
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    // Pointer state, smoothed toward target
-    var tx = 0, ty = 0;   // target, range ~[-0.5, 0.5]
-    var cx = 0, cy = 0;   // current (lerped)
-    var px = W / 2, py = H / 2; // pointer in px for network attraction
+    /* pointer + parallax state */
+    var tx = 0, ty = 0, cx = 0, cy = 0;      // parallax target/current
+    var px = -1, py = -1;                     // pointer px
+    var lastMoveTs = 0;
+    var route = null;                        // active route object
+    var lastDest = null;                     // where we last routed to
 
     window.addEventListener('mousemove', function (e) {
       tx = e.clientX / window.innerWidth - 0.5;
@@ -137,13 +145,71 @@
       px = e.clientX; py = e.clientY;
       spot.style.setProperty('--spot-x', e.clientX + 'px');
       spot.style.setProperty('--spot-y', e.clientY + 'px');
-      if (!spot.classList.contains('on')) spot.classList.add('on');
+      spot.classList.add('on');
+      lastMoveTs = performance.now();
     }, { passive: true });
 
     window.addEventListener('mouseleave', function () { spot.classList.remove('on'); });
 
-    var LINK = 140;      // link distance
-    var LINK2 = LINK * LINK;
+    /* greedy pathfinding across the node graph toward a destination */
+    function buildRoute(origin, dest, ts) {
+      var pts = [{ x: origin.x, y: origin.y }];
+      var current = { x: origin.x, y: origin.y };
+      var used = {};
+      var guard = 0;
+      while (dist(current, dest) > 110 && guard < 14) {
+        guard++;
+        var best = -1, bestScore = Infinity;
+        for (var k = 0; k < nodes.length; k++) {
+          if (used[k]) continue;
+          var n = nodes[k];
+          var dc = dist(current, n);
+          if (dc > 300 || dc < 12) continue;          // reachable hop
+          var dd = dist(n, dest);
+          if (dd >= dist(current, dest)) continue;      // must make progress
+          var score = dd + dc * 0.18;                   // prefer closing distance
+          if (score < bestScore) { bestScore = score; best = k; }
+        }
+        if (best < 0) break;
+        used[best] = true;
+        nodes[best].hl = 1;                             // light up chosen node
+        current = { x: nodes[best].x, y: nodes[best].y };
+        pts.push(current);
+      }
+      pts.push({ x: dest.x, y: dest.y });
+
+      // precompute cumulative lengths for the draw animation
+      var seg = [], total = 0;
+      for (var i = 1; i < pts.length; i++) {
+        var L = dist(pts[i - 1], pts[i]);
+        seg.push(L); total += L;
+      }
+      return {
+        pts: pts, seg: seg, total: total,
+        origin: { x: origin.x, y: origin.y },
+        dest: { x: dest.x, y: dest.y },
+        start: ts,
+        dur: Math.min(1500, Math.max(550, total * 1.1))
+      };
+    }
+
+    function pointAt(r, len) {
+      // position along the polyline at arc-length `len`
+      if (len <= 0) return r.pts[0];
+      var acc = 0;
+      for (var i = 0; i < r.seg.length; i++) {
+        if (acc + r.seg[i] >= len) {
+          var t = (len - acc) / r.seg[i];
+          var a = r.pts[i], b = r.pts[i + 1];
+          return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+        }
+        acc += r.seg[i];
+      }
+      return r.pts[r.pts.length - 1];
+    }
+
+    var LINK2 = 140 * 140;
+    var IDLE_MS = 120;
     var running = true;
 
     document.addEventListener('visibilitychange', function () {
@@ -151,66 +217,124 @@
       if (running) requestAnimationFrame(frame);
     });
 
-    function frame() {
+    function frame(ts) {
       if (!running) return;
 
-      // Smooth the parallax
+      /* --- parallax --- */
       cx += (tx - cx) * 0.06;
       cy += (ty - cy) * 0.06;
-
-      // Different depths for each layer
       if (grid) grid.style.transform = 'translate3d(' + (cx * -20) + 'px,' + (cy * -20) + 'px,0)';
       if (glow) glow.style.transform = 'translate3d(' + (cx * 42) + 'px,' + (cy * 42) + 'px,0)';
       canvas.style.transform = 'translate3d(' + (cx * 26) + 'px,' + (cy * 26) + 'px,0)';
 
-      // Draw the network
+      /* --- has the cursor come to rest? set a new destination --- */
+      if (px >= 0 && (ts - lastMoveTs) > IDLE_MS) {
+        var dest = { x: px, y: py };
+        if (!lastDest || dist(lastDest, dest) > 40) {
+          var origin = lastDest || depot;
+          route = buildRoute(origin, dest, ts);
+          lastDest = dest;
+        }
+      }
+
       ctx.clearRect(0, 0, W, H);
       var i, j, a, b;
 
+      /* --- move + decay highlight --- */
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
-        // gentle drift
         a.x += a.vx; a.y += a.vy;
-
-        // subtle attraction toward the cursor
-        var dxp = px - a.x, dyp = py - a.y;
-        var dp = Math.sqrt(dxp * dxp + dyp * dyp) || 1;
-        if (dp < 220) {
-          a.x += (dxp / dp) * 0.25;
-          a.y += (dyp / dp) * 0.25;
-        }
-
-        // wrap around edges
+        if (a.hl > 0) a.hl -= 0.012;
         if (a.x < -20) a.x = W + 20; else if (a.x > W + 20) a.x = -20;
         if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20;
       }
 
-      // links
+      /* --- ambient links --- */
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
         for (j = i + 1; j < nodes.length; j++) {
           b = nodes[j];
-          var dx = a.x - b.x, dy = a.y - b.y;
-          var d2 = dx * dx + dy * dy;
+          var dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
           if (d2 < LINK2) {
-            var alpha = (1 - d2 / LINK2) * 0.5;
+            var alpha = (1 - d2 / LINK2) * 0.4;
             ctx.strokeStyle = 'rgba(74,222,128,' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
       }
 
-      // nodes
+      /* --- the active route --- */
+      if (route) {
+        var p = Math.min(1, (ts - route.start) / route.dur);
+        var eased = 1 - Math.pow(1 - p, 3);          // easeOutCubic
+        var revealLen = route.total * eased;
+
+        // expanding search ring from the origin (Dijkstra-ish frontier)
+        if (p < 1) {
+          var er = eased * (dist(route.origin, route.dest) + 90);
+          ctx.strokeStyle = 'rgba(45,212,191,' + (0.28 * (1 - p)).toFixed(3) + ')';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(route.origin.x, route.origin.y, er, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // revealed portion of the path
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(134,255,158,.95)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(route.pts[0].x, route.pts[0].y);
+        var acc = 0, done = false;
+        for (i = 0; i < route.seg.length && !done; i++) {
+          if (acc + route.seg[i] <= revealLen) {
+            ctx.lineTo(route.pts[i + 1].x, route.pts[i + 1].y);
+            acc += route.seg[i];
+          } else {
+            var head = pointAt(route, revealLen);
+            ctx.lineTo(head.x, head.y);
+            done = true;
+          }
+        }
+        ctx.stroke();
+
+        // glowing "vehicle" head while solving
+        if (p < 1) {
+          var hd = pointAt(route, revealLen);
+          ctx.fillStyle = '#86ff9e';
+          ctx.shadowColor = 'rgba(134,255,158,.9)'; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(hd.x, hd.y, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        // waypoint dots along the route
+        ctx.fillStyle = 'rgba(74,222,128,.9)';
+        for (i = 1; i < route.pts.length - 1; i++) {
+          ctx.beginPath(); ctx.arc(route.pts[i].x, route.pts[i].y, 2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // origin (depot) marker
+        ctx.strokeStyle = 'rgba(74,222,128,.9)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(route.origin.x, route.origin.y, 5, 0, Math.PI * 2); ctx.stroke();
+
+        // destination marker: pulsing rings + core
+        var pulse = (ts % 1400) / 1400;
+        ctx.strokeStyle = 'rgba(134,255,158,' + (0.5 * (1 - pulse)).toFixed(3) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(route.dest.x, route.dest.y, 6 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#86ff9e';
+        ctx.beginPath(); ctx.arc(route.dest.x, route.dest.y, 3.4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      /* --- nodes on top --- */
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
-        ctx.beginPath();
-        ctx.fillStyle = 'rgba(134,255,158,.7)';
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fill();
+        if (a.hl > 0) {
+          ctx.fillStyle = 'rgba(134,255,158,' + (0.5 * a.hl + 0.3).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r + a.hl * 2.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(134,255,158,.6)';
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+        }
       }
 
       requestAnimationFrame(frame);
